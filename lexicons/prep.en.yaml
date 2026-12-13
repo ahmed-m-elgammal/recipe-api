@@ -1,0 +1,50 @@
+# English prep words: surface -> prep flag and optional state hint.
+lexicon: prep
+lang: en
+entries:
+  - {name: chopped, prep: chopped}
+  - {name: diced, prep: diced}
+  - {name: minced, prep: minced}
+  - {name: sliced, prep: sliced}
+  - {name: grated, prep: grated}
+  - {name: shredded, prep: shredded}
+  - {name: peeled, prep: peeled}
+  - {name: cubed, prep: cubed}
+  - {name: julienned, prep: julienned}
+  - {name: finely, prep: finely}
+  - {name: coarsely, prep: coarsely}
+  - {name: roughly, prep: coarsely}
+  - {name: large, prep: size_large}
+  - {name: medium, prep: size_medium}
+  - {name: small, prep: size_small}
+  - {name: big, prep: size_large}
+  - {name: fresh, prep: fresh}
+  - {name: dried, prep: dried, state_hint: dried}
+  - {name: frozen, prep: frozen, state_hint: frozen}
+  - {name: canned, prep: canned, state_hint: canned}
+  - {name: cooked, prep: cooked, state_hint: cooked}
+  - {name: boiled, prep: boiled, state_hint: cooked}
+  - {name: steamed, prep: steamed, state_hint: cooked}
+  - {name: roasted, prep: roasted, state_hint: cooked}
+  - {name: baked, prep: baked, state_hint: cooked}
+  - {name: fried, prep: fried, state_hint: cooked}
+  - {name: sauteed, prep: cooked, state_hint: cooked}
+  - {name: raw, prep: raw, state_hint: raw}
+  - {name: drained, prep: drained, state_hint: drained}
+  - {name: rinsed, prep: rinsed}
+  - {name: softened, prep: softened}
+  - {name: melted, prep: melted}
+  - {name: toasted, prep: toasted, state_hint: cooked}
+  - {name: soaked, prep: soaked}
+  - {name: unsalted, prep: unsalted}
+  - {name: salted, prep: salted}
+  - {name: packed, prep: packed}
+  - {name: heaping, prep: heaping}
+  - {name: level, prep: level}
+  - {name: warm, prep: warm}
+  - {name: hot, prep: hot}
+  - {name: cold, prep: cold}
+  - {name: room temperature, prep: room_temperature}
+  - {name: whole, prep: whole}
+  - {name: halved, prep: halved}
+  - {name: quartered, prep: quartered}

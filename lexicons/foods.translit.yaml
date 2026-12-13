@@ -1,0 +1,23 @@
+# Latin-script transliterations and regional items (covers "tahina/samna" style input).
+lexicon: foods
+lang: translit
+entries:
+  - {name: tahini, variants: [tahina, tehina, tahine, tachine], canonical_en: tahini, class: other}
+  - {name: samneh, variants: [samna, samne], canonical_en: ghee, class: oil}
+  - {name: labneh, variants: [labaneh, labne, lebneh], canonical_en: labneh, class: dairy}
+  - {name: zaatar, variants: [za'atar, zaatar, za'tar], canonical_en: zaatar, class: spice}
+  - {name: sumac, variants: [sommac, soumak], canonical_en: sumac, class: spice}
+  - {name: freekeh, variants: [frikeh, farik, freekah], canonical_en: freekeh, class: grain}
+  - {name: bulgur, variants: [bulgar, burghul, boulgour], canonical_en: bulgur, class: grain}
+  - {name: jameed, variants: [jameed balls], canonical_en: jameed, class: dairy}
+  - {name: kashk, variants: [kashk-e bademjan base], canonical_en: kashk, class: dairy}
+  - {name: kishk, canonical_en: kashk, class: dairy}
+  - {name: pomegranate molasses, variants: [dibs rimman, pomegranate syrup], canonical_en: pomegranate molasses, class: other}
+  - {name: mahleb, variants: [mahlep, mahlab], canonical_en: mahleb, class: spice}
+  - {name: akkawi, variants: [akawi, ackawi cheese], canonical_en: akkawi cheese, class: dairy}
+  - {name: nabulsi cheese, variants: [nabulsi], canonical_en: nabulsi cheese, class: dairy}
+  - {name: shanklish, canonical_en: shanklish, class: dairy}
+  - {name: halloumi, variants: [halloum, halloom], canonical_en: halloumi, class: dairy}
+  - {name: basbousa, canonical_en: basbousa, class: grain}
+  - {name: kunafa, variants: [knafeh, kunafah], canonical_en: kunafa, class: grain}
+  - {name: freekah soup, canonical_en: freekeh, class: grain}

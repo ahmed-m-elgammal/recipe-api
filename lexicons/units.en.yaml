@@ -1,0 +1,38 @@
+# English units. ml/grams are DEFAULTS; cup/tbsp/tsp overridable per request (A12).
+lexicon: units
+lang: en
+entries:
+  - {name: cup, variants: [cups, "cup (us)", c, cups.], dimension: volume, ml: 240}
+  - {name: tablespoon, variants: [tbsp, tbss, tbsps, tbs, tbl, tablesp, tablespns, tablespoone, tablespoones, tablespoons, tablespoons.], dimension: volume, ml: 15}
+  - {name: teaspoon, variants: [tsp, tsp., tsps, teaspoons, teaspoon], dimension: volume, ml: 5}
+  - {name: milliliter, variants: [ml, millilitre, milliliter, millilitres], dimension: volume, ml: 1}
+  - {name: liter, variants: [l, liter, litre, liters, litres], dimension: volume, ml: 1000}
+  - {name: fluid ounce, variants: [fl oz, floz, "fluid ounces", "fluid ounce"], dimension: volume, ml: 29.5735}
+  - {name: pint, variants: [pt, pints, pint], dimension: volume, ml: 473.176}
+  - {name: quart, variants: [qt, quarts, quart], dimension: volume, ml: 946.353}
+  - {name: gram, variants: [g, gr, gm, grams, gram, grammes, grm], dimension: mass, grams: 1}
+  - {name: kilogram, variants: [kg, kgs, kilo, kilos, kilograms, kilogram], dimension: mass, grams: 1000}
+  - {name: ounce, variants: [oz, ozs, ounces, ounce], dimension: mass, grams: 28.3495}
+  - {name: pound, variants: [lb, lbs, pound, pounds], dimension: mass, grams: 453.592}
+  - {name: count, variants: [x, whole], dimension: count}
+  - {name: clove, variants: [cloves], dimension: count}
+  - {name: stick, variants: [sticks], dimension: count}
+  - {name: slice, variants: [slices], dimension: count}
+  - {name: can, variants: [cans, tin, tins, "14 oz can"], dimension: count}
+  - {name: package, variants: [pack, pkg, packets, packet, envelopes, envelope], dimension: count}
+  - {name: bunch, variants: [bunches], dimension: count}
+  - {name: head, variants: [heads], dimension: count}
+  - {name: sprig, variants: [sprigs], dimension: count}
+  - {name: leaf, variants: [leaves], dimension: count}
+  - {name: handful, dimension: vague, vague: true, grams: 30}
+  - {name: pinch, variants: [pinches], dimension: vague, vague: true, grams: 0.36}
+  - {name: dash, dimension: vague, vague: true, grams: 0.6}
+  - {name: splash, dimension: vague, vague: true}
+  - {name: drizzle, dimension: vague, vague: true}
+  - {name: dozen, dimension: count, variants: [doz], grams: null}
+  - {name: square, variants: [squares], dimension: count}
+  - {name: sheet, variants: [sheets], dimension: count}
+  - {name: strip, variants: [strips], dimension: count}
+  - {name: bar, variants: [bars], dimension: count}
+  - {name: bulb, variants: [bulbs], dimension: count}
+  - {name: ear, variants: [ears], dimension: count}

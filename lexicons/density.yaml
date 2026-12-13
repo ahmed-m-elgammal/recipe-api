@@ -1,0 +1,64 @@
+# Generic density fallback (A15): used ONLY when the matched FDC food has no volume portion.
+# Values are documented conversions from USDA household measures (SR Legacy household
+# weights / FNDDS portion weights). Every use is flagged W_GRAMS_CLASS_DEFAULT.
+lexicon: density
+entries:
+  wheat flour:            {per_cup_g: 120, source: "SR Legacy household weight, all-purpose flour sifted≈120"}
+  sugar:                  {per_cup_g: 200, source: "SR Legacy granulated sugar cup ≈200g"}
+  brown sugar:            {per_cup_g: 220, source: "packed cup"}
+  butter:                 {per_cup_g: 227, per_tbsp_g: 14.2, source: "SR Legacy butter cup 227g / tbsp 14.2g"}
+  vegetable oil:          {per_cup_g: 218, per_tbsp_g: 13.6, source: "oils ≈0.91 g/ml"}
+  olive oil:              {per_cup_g: 216, per_tbsp_g: 13.5, source: "olive oil density 0.9 g/ml"}
+  milk:                   {per_cup_g: 244, per_tbsp_g: 15.3, source: "SR Legacy whole milk cup 244g"}
+  water:                  {per_cup_g: 240, per_tbsp_g: 15, source: "1 g/ml at recipe temperature"}
+  honey:                  {per_cup_g: 339, per_tbsp_g: 21.2, source: "honey density ≈1.41 g/ml"}
+  rice:                   {per_cup_g: 185, source: "SR Legacy white rice, uncooked cup ≈185g"}
+  lentil:                 {per_cup_g: 192, source: "SR Legacy dry lentils cup"}
+  chickpea:               {per_cup_g: 164, source: "SR Legacy dry chickpeas cup"}
+  bulgur:                 {per_cup_g: 152, source: "SR Legacy dry bulgur cup"}
+  freekeh:                {per_cup_g: 160, source: "typical cracked freekeh cup"}
+  couscous:               {per_cup_g: 173, source: "SR Legacy dry couscous cup"}
+  oat:                    {per_cup_g: 81, source: "SR Legacy rolled oats cup"}
+  semolina:               {per_cup_g: 167, source: "SR Legacy semolina cup"}
+  salt:                   {per_cup_g: 273, per_tbsp_g: 17.1, per_item_g: 0.36, item_name: pinch, source: "SR Legacy salt cup 273g; tsp 5.7g; pinch ≈0.36g"}
+  sugar_powdered:         {per_cup_g: 121, source: "powdered sugar"}
+  tahini:                 {per_cup_g: 240, per_tbsp_g: 15, source: "sesame butter ≈1.0 g/ml"}
+  ghee:                   {per_cup_g: 218, per_tbsp_g: 13.6, source: "clarified butter ≈0.91 g/ml"}
+  yogurt:                 {per_cup_g: 245, source: "SR Legacy yogurt cup 245g"}
+  labneh:                 {per_cup_g: 240, source: "strained yogurt ≈1.0 g/ml"}
+  cream:                  {per_cup_g: 239, source: "heavy cream cup 239g"}
+  lemon juice:            {per_cup_g: 244, per_tbsp_g: 15.2, per_item_g: 45, item_name: lemon, source: "1 medium lemon yields ≈45g juice (SR household weight)"}
+  lemon zest:             {per_item_g: 6, item_name: lemon, source: "1 medium lemon ≈6g zest"}
+  lime juice:             {per_item_g: 44, item_name: lime, source: "SR household weight"}
+  orange juice:           {per_item_g: 80, item_name: orange, source: "SR household weight"}
+  tomato paste:           {per_cup_g: 263, per_tbsp_g: 16.4, source: "SR Legacy tomato paste cup"}
+  pomegranate molasses:   {per_cup_g: 340, per_tbsp_g: 21, source: "molasses-class density ≈1.4 g/ml"}
+  cocoa powder:           {per_cup_g: 101, source: "unsweetened cocoa cup"}
+  almond:                 {per_cup_g: 143, source: "SR Legacy whole almonds cup"}
+  walnut:                 {per_cup_g: 117, source: "SR Legacy chopped walnuts cup"}
+  pine nut:               {per_cup_g: 135, source: "SR Legacy pine nuts cup"}
+  pistachio:              {per_cup_g: 123, source: "SR Legacy pistachio kernels cup"}
+  sesame seed:            {per_cup_g: 142, source: "SR Legacy whole sesame cup"}
+  zaatar:                 {per_cup_g: 80, source: "herb mix estimate"}
+  sumac:                  {per_cup_g: 90, source: "ground spice estimate"}
+  seven spice:            {per_cup_g: 100, source: "ground spice estimate"}
+  cumin:                  {per_cup_g: 108, source: "ground cumin cup"}
+  cinnamon:               {per_cup_g: 132, source: "ground cinnamon cup"}
+  paprika:                {per_cup_g: 105, source: "ground paprika cup"}
+  turmeric:               {per_cup_g: 112, source: "ground turmeric cup"}
+  black pepper:           {per_cup_g: 110, source: "ground pepper cup"}
+  baking powder:          {per_tbsp_g: 12.8, source: "SR Legacy tbsp 12.8g"}
+  baking soda:            {per_tbsp_g: 13.8, source: "SR Legacy tbsp 13.8g"}
+  yeast:                  {per_tbsp_g: 8.5, source: "active dry tbsp ≈8.5g"}
+  stock:                  {per_cup_g: 240, source: "broth ≈ water density"}
+  coconut:                {per_cup_g: 80, source: "shredded coconut cup"}
+  raisin:                 {per_cup_g: 145, source: "SR Legacy seedless raisins cup"}
+  date:                   {per_item_g: 24, item_name: date, source: "SR Legacy medjool ≈24g/date"}
+  chocolate:              {per_cup_g: 170, source: "chips cup ≈170g"}
+  parmesan:               {per_cup_g: 100, per_tbsp_g: 5, source: "SR Legacy grated parmesan cup 100g / tbsp 5g"}
+  mozzarella:             {per_cup_g: 113, source: "SR Legacy shredded mozzarella cup 113g"}
+  cheddar:                {per_cup_g: 113, source: "SR Legacy shredded cheddar cup 113g"}
+  feta:                   {per_cup_g: 67, source: "SR Legacy crumbled feta cup 67g"}
+  ricotta:                {per_cup_g: 246, source: "SR Legacy ricotta cup 246g"}
+  cream cheese:           {per_tbsp_g: 14.2, source: "SR Legacy tbsp 14.2g"}
+  sour cream:             {per_cup_g: 230, source: "SR Legacy cup 230g"}

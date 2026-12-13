@@ -1,0 +1,135 @@
+# English foods. canonical_en is the USDA search key; variants include plurals/common forms.
+lexicon: foods
+lang: en
+entries:
+  # produce
+  - {name: tomato, variants: [tomatoes, roma tomato, plum tomato, vine tomato], canonical_en: tomato, default_state: raw, prefer: [red, ripe], class: vegetable}
+  - {name: onion, variants: [onions, yellow onion, white onion, brown onion, spanish onion], canonical_en: onion, class: vegetable}
+  - {name: garlic, variants: [garlic cloves, minced garlic, garlic clove], canonical_en: garlic, class: vegetable}
+  - {name: potato, variants: [potatoes, russet potato, yukon gold], canonical_en: potato, class: vegetable}
+  - {name: carrot, variants: [carrots], canonical_en: carrot, class: vegetable}
+  - {name: cucumber, variants: [cucumbers], canonical_en: cucumber, class: vegetable}
+  - {name: eggplant, variants: [aubergine, aubergines, eggplants], canonical_en: eggplant, class: vegetable}
+  - {name: zucchini, variants: [courgette, courgettes, zucchinis], canonical_en: zucchini, class: vegetable}
+  - {name: spinach, canonical_en: spinach, class: vegetable}
+  - {name: parsley, variants: [flat leaf parsley, curly parsley], canonical_en: parsley, class: herb}
+  - {name: cilantro, variants: [coriander leaves, fresh coriander, coriander], canonical_en: cilantro, class: herb}
+  - {name: mint, variants: [fresh mint, mint leaves], canonical_en: mint, class: herb}
+  - {name: dill, canonical_en: dill weed, class: herb}
+  - {name: lemon, canonical_en: lemon, class: fruit}
+  - {name: lime, canonical_en: lime, class: fruit}
+  - {name: orange, canonical_en: orange, class: fruit}
+  - {name: apple, canonical_en: apple, class: fruit}
+  - {name: banana, canonical_en: banana, class: fruit}
+  - {name: pomegranate, canonical_en: pomegranate, class: fruit}
+  - {name: mushroom, variants: [mushrooms, button mushrooms, cremini], canonical_en: mushroom, class: vegetable}
+  - {name: bell pepper, variants: [green pepper, red pepper, peppers, sweet pepper, capsicum], canonical_en: bell pepper, class: vegetable}
+  - {name: cabbage, canonical_en: cabbage, class: vegetable}
+  - {name: cauliflower, canonical_en: cauliflower, class: vegetable}
+  - {name: celery, canonical_en: celery, class: vegetable}
+  - {name: lettuce, canonical_en: lettuce, class: vegetable}
+  - {name: chickpeas, variants: [chickpea, garbanzo, garbanzo beans, garbanzos], canonical_en: chickpea, default_state: canned, class: legume}
+  - {name: dried chickpeas, canonical_en: chickpea, default_state: raw, class: legume}
+  - {name: lentils, variants: [lentil, brown lentils, green lentils], canonical_en: lentil, default_state: raw, class: legume}
+  - {name: red lentils, canonical_en: lentil, default_state: raw, class: legume}
+  # grains & starches
+  - {name: rice, canonical_en: rice, default_state: raw, class: grain}
+  - {name: basmati rice, canonical_en: rice, class: grain}
+  - {name: bulgur, variants: [bulgar, burghul, bulgur wheat], canonical_en: bulgur, class: grain}
+  - {name: freekeh, variants: [farik, frikeh, freekah], canonical_en: freekeh, class: grain}
+  - {name: couscous, canonical_en: couscous, class: grain}
+  - {name: flour, variants: [all purpose flour, white flour, plain flour], canonical_en: wheat flour, default_state: raw, class: grain}
+  - {name: bread, canonical_en: bread, class: grain}
+  - {name: pita bread, variants: [pita, arabic bread, khubz], canonical_en: pita bread, class: grain}
+  - {name: pasta, variants: [spaghetti, macaroni, penne], canonical_en: pasta, default_state: dried, class: grain}
+  - {name: oats, variants: [oatmeal, rolled oats], canonical_en: oat, class: grain}
+  - {name: semolina, canonical_en: semolina, class: grain}
+  # dairy & eggs
+  - {name: butter, canonical_en: butter, default_state: raw, class: dairy}
+  - {name: milk, canonical_en: milk, class: dairy}
+  - {name: yogurt, variants: [yoghurt, plain yogurt, greek yogurt], canonical_en: yogurt, class: dairy}
+  - {name: labneh, variants: [labaneh, labne, lebneh], canonical_en: labneh, class: dairy}
+  - {name: cheese, canonical_en: cheese, class: dairy}
+  - {name: feta, variants: [feta cheese], canonical_en: feta, class: dairy}
+  - {name: cream, variants: [heavy cream, whipping cream, double cream], canonical_en: cream, class: dairy}
+  - {name: sour cream, canonical_en: sour cream, class: dairy}
+  - {name: egg, variants: [eggs], canonical_en: egg, count_default_g: 50, prefer: [whole, raw], class: egg}
+  - {name: egg white, canonical_en: egg white, class: egg}
+  - {name: egg yolk, canonical_en: egg yolk, class: egg}
+  # fats & oils
+  - {name: olive oil, variants: [extra virgin olive oil, evoo], canonical_en: olive oil, class: oil}
+  - {name: vegetable oil, canonical_en: vegetable oil, class: oil}
+  - {name: sunflower oil, canonical_en: sunflower oil, class: oil}
+  - {name: ghee, variants: [clarified butter, samneh, samna], canonical_en: ghee, class: oil}
+  - {name: tahini, variants: [tahina, tehina, sesame paste, tachine], canonical_en: tahini, class: other}
+  # meats & fish
+  - {name: chicken, variants: [chicken breast, whole chicken, chicken thighs], canonical_en: chicken, default_state: raw, class: meat}
+  - {name: beef, canonical_en: beef, class: meat}
+  - {name: lamb, variants: [lamb meat, mutton], canonical_en: lamb, class: meat}
+  - {name: ground beef, variants: [minced beef, beef mince], canonical_en: ground beef, class: meat}
+  - {name: ground lamb, variants: [minced lamb], canonical_en: ground lamb, class: meat}
+  - {name: ground turkey, variants: [minced turkey], canonical_en: ground turkey, class: meat}
+  - {name: kafta, variants: [kufta, kofta, kebab meat], canonical_en: ground beef, class: meat}
+  - {name: fish, canonical_en: fish, class: seafood}
+  - {name: shrimp, variants: [prawns, prawn], canonical_en: shrimp, class: seafood}
+  # legumes of the region
+  - {name: fava beans, variants: [fava, broad beans, ful], canonical_en: fava bean, class: legume}
+  - {name: white beans, canonical_en: white bean, class: legume}
+  # nuts & seeds
+  - {name: almonds, variants: [almond], canonical_en: almond, class: nut}
+  - {name: pine nuts, canonical_en: pine nut, class: nut}
+  - {name: walnuts, canonical_en: walnut, class: nut}
+  - {name: pistachios, canonical_en: pistachio, class: nut}
+  - {name: sesame seeds, canonical_en: sesame seed, class: seed}
+  - {name: zaatar, variants: [za'atar, zaatar mix, thyme mix], canonical_en: zaatar, class: spice}
+  - {name: sumac, canonical_en: sumac, class: spice}
+  # spices & seasonings
+  - {name: salt, variants: [sea salt, kosher salt, table salt], canonical_en: salt, class: spice}
+  - {name: black pepper, variants: [pepper, ground pepper, white pepper], canonical_en: black pepper, class: spice}
+  - {name: cumin, canonical_en: cumin, class: spice}
+  - {name: cinnamon, canonical_en: cinnamon, class: spice}
+  - {name: paprika, canonical_en: paprika, class: spice}
+  - {name: turmeric, canonical_en: turmeric, class: spice}
+  - {name: seven spice, variants: [7 spice, seven spices, baharat], canonical_en: seven spice, class: spice}
+  - {name: allspice, canonical_en: allspice, class: spice}
+  - {name: cardamom, canonical_en: cardamom, class: spice}
+  - {name: curry paste, canonical_en: curry paste, class: other}
+  # condiments & sweets
+  - {name: sugar, variants: [cane sugar, white sugar, granulated sugar], canonical_en: sugar, class: sweetener}
+  - {name: brown sugar, canonical_en: brown sugar, class: sweetener}
+  - {name: honey, canonical_en: honey, class: sweetener}
+  - {name: pomegranate molasses, variants: [pomegranate concentrate], canonical_en: pomegranate molasses, class: other}
+  - {name: soy sauce, canonical_en: soy sauce, class: other}
+  - {name: vinegar, canonical_en: vinegar, class: other}
+  - {name: lemon juice, variants: [fresh lemon juice, juice of lemon], canonical_en: lemon juice, class: fruit}
+  - {name: lemon zest, variants: [zest of lemon], canonical_en: lemon zest, class: fruit}
+  - {name: water, canonical_en: water, class: other}
+  - {name: ice, canonical_en: ice, class: other}
+  - {name: baking powder, canonical_en: baking powder, class: leavening}
+  - {name: baking soda, canonical_en: baking soda, class: leavening}
+  - {name: yeast, variants: [active dry yeast, instant yeast], canonical_en: yeast, class: leavening}
+  - {name: stock, variants: [broth, chicken stock, chicken broth, vegetable stock, beef stock], canonical_en: stock, class: other}
+  - {name: tomato paste, canonical_en: tomato paste, default_state: canned, class: vegetable}
+  - {name: tomato sauce, canonical_en: tomato sauce, class: vegetable}
+  - {name: dates, variants: [date, medjool dates], canonical_en: date, class: fruit}
+  - {name: raisins, canonical_en: raisin, class: fruit}
+  - {name: coconut, variants: [shredded coconut, desiccated coconut], canonical_en: coconut, class: nut}
+  - {name: chocolate, variants: [dark chocolate, chocolate chips, milk chocolate], canonical_en: chocolate, class: sweetener}
+  - {name: cocoa powder, canonical_en: cocoa powder, class: sweetener}
+  - {name: jam, variants: [preserve], canonical_en: jam, class: other}
+  - {name: basil, variants: [fresh basil, thai basil], canonical_en: basil, class: herb}
+  - {name: oregano, variants: [dried oregano], canonical_en: oregano, class: spice}
+  - {name: thyme, canonical_en: thyme, class: herb}
+  - {name: rosemary, canonical_en: rosemary, class: herb}
+  - {name: bay leaf, variants: [bay leaves], canonical_en: bay leaf, class: herb}
+  - {name: crushed tomatoes, variants: [canned crushed tomatoes], canonical_en: crushed tomatoes, default_state: canned, class: vegetable}
+  - {name: diced tomatoes, variants: [canned diced tomatoes], canonical_en: diced tomatoes, default_state: canned, class: vegetable}
+  - {name: whole peeled tomatoes, canonical_en: whole peeled tomatoes, default_state: canned, class: vegetable}
+  - {name: mozzarella, variants: [mozzarella cheese, fresh mozzarella], canonical_en: mozzarella, class: dairy}
+  - {name: parmesan, variants: [parmigiano, parmesan cheese, grated parmesan], canonical_en: parmesan, class: dairy}
+  - {name: cheddar, variants: [cheddar cheese, sharp cheddar], canonical_en: cheddar, class: dairy}
+  - {name: ricotta, variants: [ricotta cheese], canonical_en: ricotta, class: dairy}
+  - {name: cream cheese, canonical_en: cream cheese, class: dairy}
+  - {name: mascarpone, canonical_en: mascarpone, class: dairy}
+  - {name: pork, variants: [pork loin, pork shoulder], canonical_en: pork, class: meat}
+  - {name: sausage, variants: [italian sausage], canonical_en: sausage, class: meat}

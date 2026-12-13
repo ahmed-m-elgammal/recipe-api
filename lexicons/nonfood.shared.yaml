@@ -1,0 +1,11 @@
+# Non-food items: parsed but flagged, never nutrition-matched (spec: non-food lines).
+lexicon: nonfood
+lang: shared
+entries:
+  [toothpick, toothpicks, skewers, skewer, wooden skewers, parchment paper, aluminum foil,
+   foil, wax paper, cooking spray for pan, string, thread, kitchen twine, ice cubes for serving,
+   paper towels, plastic wrap, ziplock bag, thermal bag, water for boiling, water for washing,
+   oil for greasing, flour for dusting,
+   أسياخ, سيخ, أسياخ خشبية, أعواد خشبية, ورق زبدة, ورق ألومنيوم, ورق المطبخ, ورق التغليف,
+   خيط, قطن, كيس, كيس بلاستيكي, ماء للسلق, ماء للغسل, زيت لتدهين الصينية, طحين لرش الصينية,
+   صينية فرن, وعاء, ملعقة خشب]

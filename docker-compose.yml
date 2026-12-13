@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data          # built index + runtime db + api keys
+      - ./lexicons:/app/lexicons:ro
+      - ./scoring:/app/scoring:ro
+    environment:
+      NUTRIMAP_INDEX: /app/data/index/nutrimap.sqlite
+      NUTRIMAP_RUNTIME_DB: /app/data/runtime.db
+      NUTRIMAP_KEYS: /app/data/api_keys.json
+      NUTRIMAP_CORS_ORIGINS: ${NUTRIMAP_CORS_ORIGINS:-}
+    restart: unless-stopped

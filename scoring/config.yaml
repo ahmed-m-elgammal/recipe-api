@@ -1,0 +1,89 @@
+# Scoring configuration — weights and thresholds (versioned; recorded in responses).
+scoring_version: "2026.12.1"
+
+# data type priors (added to score, scaled by config)
+data_type_priors:
+  foundation: 10.0
+  survey_fndds: 9.0
+  sr_legacy: 8.0
+  branded: 0.5      # Branded searchable only via explicit opt-in (D1)
+
+# feature weights
+weights:
+  token_recall: 30.0
+  token_precision: 15.0
+  order_bonus: 8.0
+  synonym_bonus: 10.0
+  prefix_bonus: 12.0   # FDC descriptions lead with the subject food
+  subject_bonus: 10.0  # exact subject-phrase match (negative = extension penalty)
+  state_agreement: 12.0
+  brevity: 6.0
+  portion_bonus: 4.0
+
+penalties:
+  term_penalty: -15.0
+  terms:
+    - babyfood
+    - baby food
+    - toddler
+    - infant
+    - junior
+    - restaurant
+    - imitation
+    - flavored
+    - flavoured
+    - drink
+    - beverage
+    - prepared from
+    - reduced calorie
+    - formula
+    - shake
+    - fast food
+    - school snack
+    - rice cake
+    - rice cracker
+    - rice milk
+    - soy milk
+    - almond milk
+    - oat milk
+    - coconut milk
+    - ice cream
+    - frozen yogurt
+    - gluten free
+    - fat free
+    - fat-free
+    - reduced fat
+    - lowfat
+    - low fat
+    - nfs
+    - with sauce
+    - meatless
+    - ' with '
+    - nonfat
+    - skim
+    - part skim
+    - substitute
+    - low sodium
+    - reduced sodium
+    - analogue
+    - analog
+    - breaded
+    - battered
+    - breaded?
+  branded_without_brand: -12.0
+
+# confidence buckets from (top score, margin over runner-up)
+confidence:
+  min_score: 45.0        # below -> unmatched (null nutrients + warning)
+  high_score: 70.0
+  high_margin: 10.0      # recalibrated in M6 against the golden set
+  medium_score: 50.0
+  medium_margin: 5.0
+
+# state keyword sets used for agreement scoring
+state_keywords:
+  raw: [raw, fresh]
+  cooked: [cooked, boiled, steamed, roasted, baked, heated]
+  canned: [canned, "in can"]
+  dried: [dried, dehydrated, dry]
+  frozen: [frozen]

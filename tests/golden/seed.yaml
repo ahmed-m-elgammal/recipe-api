@@ -1,0 +1,41 @@
+# Starter golden entries (seeded by the engineer — replace/extend with the user-provided
+# set, D3). Expected values hand-verified against index release 2026-10-29 on 2026-12-13.
+- name: baked-ziti-regression
+  input:
+    text: |
+      Classic Baked Ziti (serves 6)
+      1 lb ground beef
+      1 onion, chopped
+      2 cloves garlic, minced
+      1 (28 oz) can crushed tomatoes
+      2 tbsp tomato paste
+      400 g pasta
+      1 1/2 cups mozzarella, shredded
+      2 tbsp olive oil
+  expected:
+    ingredients:
+      - {contains: "ground beef", canonical: beef, fdc_id: null}
+      - {contains: "onion", canonical: onion}
+      - {contains: "garlic", canonical: garlic}
+      - {contains: "crushed tomatoes", canonical: crushed tomatoes}
+      - {contains: "tomato paste", canonical: tomato paste, fdc_id: 2685580}
+      - {contains: "pasta", canonical: pasta}
+      - {contains: "mozzarella", canonical: mozzarella}
+      - {contains: "olive oil", canonical: olive oil}
+    per_serving_kcal: {value: 625, tolerance_pct: 15}
+
+- name: arabic-salad-regression
+  input:
+    text: |
+      سلطة عربية (يكفي 4 أشخاص)
+      2 حبة طماطم مقطعة
+      نصف كوب بقدونس مفروم
+      3 م.ك زيت زيتون
+      فص ثوم مفروم
+  expected:
+    ingredients:
+      - {contains: "طماطم", canonical: tomato}
+      - {contains: "بقدونس", canonical: parsley}
+      - {contains: "زيت زيتون", canonical: olive oil}
+      - {contains: "ثوم", canonical: garlic}
+    per_serving_kcal: {value: 111, tolerance_pct: 15}

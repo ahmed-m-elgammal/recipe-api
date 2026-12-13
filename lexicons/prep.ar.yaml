@@ -1,0 +1,58 @@
+# Arabic prep words (MSA + Levantine).
+lexicon: prep
+lang: ar
+entries:
+  - {name: مفروم, prep: chopped}
+  - {name: مفرومة, prep: chopped}
+  - {name: مقطع, prep: diced}
+  - {name: مقطعة, prep: diced}
+  - {name: مقطعين, prep: diced}
+  - {name: مكعبات, prep: cubed}
+  - {name: مبشور, prep: grated}
+  - {name: مبشورة, prep: grated}
+  - {name: مشرح, prep: sliced}
+  - {name: مشرحة, prep: sliced}
+  - {name: مقشر, prep: peeled}
+  - {name: مقشرة, prep: peeled}
+  - {name: ناعم, prep: finely}
+  - {name: ناعمة, prep: finely}
+  - {name: خشن, prep: coarsely}
+  - {name: خشنة, prep: coarsely}
+  - {name: كبير, prep: size_large}
+  - {name: كبيرة, prep: size_large}
+  - {name: كبيرتان, prep: size_large}
+  - {name: كبيرتين, prep: size_large}
+  - {name: متوسط, prep: size_medium}
+  - {name: متوسطة, prep: size_medium}
+  - {name: متوسطتين, prep: size_medium}
+  - {name: صغير, prep: size_small}
+  - {name: صغيرة, prep: size_small}
+  - {name: صغيرتين, prep: size_small}
+  - {name: طازج, prep: fresh}
+  - {name: طازجة, prep: fresh}
+  - {name: مجفف, prep: dried, state_hint: dried}
+  - {name: مجففة, prep: dried, state_hint: dried}
+  - {name: مجمد, prep: frozen, state_hint: frozen}
+  - {name: مجمدة, prep: frozen, state_hint: frozen}
+  - {name: معلب, prep: canned, state_hint: canned}
+  - {name: مصبر, prep: canned, state_hint: canned}
+  - {name: مسلوق, prep: boiled, state_hint: cooked}
+  - {name: مسلوقة, prep: boiled, state_hint: cooked}
+  - {name: مطبوخ, prep: cooked, state_hint: cooked}
+  - {name: مطبوخة, prep: cooked, state_hint: cooked}
+  - {name: مقلي, prep: fried, state_hint: cooked}
+  - {name: مقلية, prep: fried, state_hint: cooked}
+  - {name: مشوي, prep: roasted, state_hint: cooked}
+  - {name: مشوية, prep: roasted, state_hint: cooked}
+  - {name: نيء, prep: raw, state_hint: raw}
+  - {name: نيئة, prep: raw, state_hint: raw}
+  - {name: خام, prep: raw, state_hint: raw}
+  - {name: مصفى, prep: drained, state_hint: drained}
+  - {name: مصفاة, prep: drained, state_hint: drained}
+  - {name: مقطع شرائح, prep: sliced}
+  - {name: ذائب, prep: melted}
+  - {name: محمص, prep: toasted, state_hint: cooked}
+  - {name: منقوع, prep: soaked}
+  - {name: بدون ملح, prep: unsalted}
+  - {name: بلا ملح, prep: unsalted}
+  - {name: كامل, prep: whole}

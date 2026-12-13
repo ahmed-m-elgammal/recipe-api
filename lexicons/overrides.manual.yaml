@@ -1,0 +1,12 @@
+# Manual fdcId overrides (A/lexicon pins). Every pin MUST be verified by a human reviewer
+# and carry a reason; the matcher asserts the fdcId exists in the index.
+# Verified 2026-12-13 against index release 2026-10-29:
+#   168820 = SR Legacy "Molasses" — closest FDC core macro profile for pomegranate
+#   molasses (a Levantine product with no dedicated USDA core entry); grams come from
+#   the documented molasses-class density (≈1.4 g/ml), flagged W_GRAMS_CLASS_DEFAULT.
+lexicon: overrides
+entries:
+  - canonical_en: pomegranate molasses
+    fdc_id: 168820
+    reason: "No dedicated FDC core entry; SR 'Molasses' + density table approximation, reviewed"
+

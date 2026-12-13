@@ -1,0 +1,32 @@
+lexicon: numbers
+lang: ar
+entries:
+  - {name: واحد, value: 1}
+  - {name: واحدة, value: 1}
+  - {name: اثنان, value: 2}
+  - {name: اثنين, value: 2}
+  - {name: اثنتين, value: 2}
+  - {name: ثلاث, value: 3}
+  - {name: ثلاثة, value: 3}
+  - {name: أربع, value: 4}
+  - {name: اربع, value: 4}
+  - {name: خمس, value: 5}
+  - {name: خمسة, value: 5}
+  - {name: ست, value: 6}
+  - {name: ستة, value: 6}
+  - {name: سبع, value: 7}
+  - {name: سبعة, value: 7}
+  - {name: ثمان, value: 8}
+  - {name: ثمانية, value: 8}
+  - {name: تسع, value: 9}
+  - {name: تسعة, value: 9}
+  - {name: عشر, value: 10}
+  - {name: عشرة, value: 10}
+  - {name: نصف, value: 0.5}
+  - {name: نص, value: 0.5}
+  - {name: ربع, value: 0.25}
+  - {name: ثلث, value: 0.333333}
+  - {name: ثلاثة أرباع, value: 0.75}
+  - {name: ثلثين, value: 0.666667}
+  - {name: دوزن, value: 12}
+  - {name: دوست, value: 12}

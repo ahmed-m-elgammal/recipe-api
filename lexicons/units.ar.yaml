@@ -1,0 +1,26 @@
+# Arabic units (MSA + Levantine). Duals كوبان/كوبين handled morphologically in parser.
+lexicon: units
+lang: ar
+entries:
+  - {name: cup, variants: [كوب, أكواب, كوبا], dimension: volume, ml: 240}
+  - {name: tablespoon, variants: [ملعقة كبيرة, ملعقة ك, م.ك, م ك, ملعقة كبار, ملاعق كبيرة], dimension: volume, ml: 15}
+  - {name: teaspoon, variants: [ملعقة صغيرة, ملعقة ص, م.ص, م ص, ملاعق صغيرة], dimension: volume, ml: 5}
+  - {name: milliliter, variants: [مل, م.ل, مليلتر, مليلترات, سم مكعب], dimension: volume, ml: 1}
+  - {name: liter, variants: [لتر, لترات, ليتر, ل, ل.], dimension: volume, ml: 1000}
+  - {name: gram, variants: [جرام, غرام, جرامات, غ, ج, غرامات], dimension: mass, grams: 1}
+  - {name: kilogram, variants: [كيلو, كيلوغرام, كيلوجرام, كيلو غرام, كيلو جرام, كيلوغرامات, كغ], dimension: mass, grams: 1000}
+  - {name: ounce, variants: [أوقية, اوقية, أونصة, اونصة, أوقيات], dimension: mass, grams: 28.3495}
+  - {name: pound, variants: [رطل, رطلات, باوند], dimension: mass, grams: 453.592}
+  - {name: count, variants: [حبة, حبتين, حبتان, حبات, قطعة, قطعتين, قطع], dimension: count}
+  - {name: clove, variants: [فص, فصين, فصوص, فصوصات], dimension: count}
+  - {name: head, variants: [رأس, راس, رؤوس, رؤوسين], dimension: count}
+  - {name: bunch, variants: [حزمة, حزمتين, حزم, باقة, باقات], dimension: count}
+  - {name: slice, variants: [شريحة, شريحتين, شرائح], dimension: count}
+  - {name: can, variants: [علبة, علب, علبتي, معلب], dimension: count}
+  - {name: package, variants: [عبوة, عبوتين, عبوات, كيس, أكياس, ظرف, أظرف], dimension: count}
+  - {name: handful, variants: [قبضة, قبضتين], dimension: vague, vague: true, grams: 30}
+  - {name: pinch, variants: [رشة, رشات, نشوة], dimension: vague, vague: true, grams: 0.36}
+  - {name: dash, variants: [نذرة], dimension: vague, vague: true}
+  - {name: dozen, variants: [دوزن, دوست], dimension: count}
+  - {name: sprig, variants: [غصن, غصنان, غصون], dimension: count}
+  - {name: leaf, variants: [ورقة, ورقتين, أوراق], dimension: count}
