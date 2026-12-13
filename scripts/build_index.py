@@ -115,11 +115,27 @@ def build(full_dir: Path, foundation_v2_dir: Path | None, out: Path, release: st
                               "category": r.get("food_category_id") or ""}
                 n_added += 1
         print(f"      foundation v2 override applied: {n_added} foundation foods")
-    print(f"[3/6] foods kept: {len(foods)} (sr_legacy_food+survey_fndds_food{'+foundation v2' if foundation_source else ''})")
+    else:
+        # The foundation standalone archive (v2 layout) has NO food.csv/food_nutrient.csv
+        # (lab-method layout instead). The FULL release archive's food.csv carries the
+        # same foundation_food rows — fall back to it so foundation foods are never
+        # silently dropped (A34; observed 2026-12-13: 498 foods missing, hash drifted).
+        n_added = 0
+        for r in _read_csv(full_dir / "food.csv"):
+            dt = (r.get("data_type") or "").strip().lower()
+            if dt == "foundation_food":
+                fid = int(r["fdc_id"])
+                foods[fid] = {"data_type": "foundation", "description": r["description"],
+                              "category": r.get("food_category_id") or ""}
+                n_added += 1
+        if n_added:
+            foundation_source = full_dir  # nutrients/portions come from the same dir
+        print(f"      foundation from full archive: {n_added} foundation foods")
+    print(f"[3/6] foods kept: {len(foods)} (sr_legacy_food+survey_fndds_food{'+foundation' if foundation_source else ''})")
 
     # ---- nutrients (stream both food_nutrient.csv files; filter by id + subset)
     per_food_nutrients: dict[int, dict[int, float]] = {fid: {} for fid in foods}
-    for src in [full_dir] + ([foundation_v2_dir] if foundation_source else []):
+    for src in [full_dir] + ([foundation_v2_dir] if foundation_source not in (None, full_dir) else []):
         path = src / "food_nutrient.csv"
         rows = 0
         kept = 0
@@ -139,7 +155,7 @@ def build(full_dir: Path, foundation_v2_dir: Path | None, out: Path, release: st
 
     # ---- portions (stream both)
     per_food_portions: dict[int, list[tuple[str, float, str]]] = {}
-    for src in [full_dir] + ([foundation_v2_dir] if foundation_source else []):
+    for src in [full_dir] + ([foundation_v2_dir] if foundation_source not in (None, full_dir) else []):
         path = src / "food_portion.csv"
         kept = 0
         for r in _read_csv(path):

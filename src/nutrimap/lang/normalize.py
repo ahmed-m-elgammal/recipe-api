@@ -24,8 +24,10 @@ _AR_DIACRITICS = re.compile("[\u064b-\u0652\u0670\u0653-\u0655]")
 _AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 _WS = re.compile(r"\s+")
 
-# Arabic folding maps (matching key only)
-_ALEF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه"})
+# Arabic folding maps (matching key only); ی/ک unify Persian yeh/kaf (NFKC emits
+# them from Farsi-styled presentation forms) (A29)
+_ALEF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه",
+                       "ی": "ي", "ک": "ك"})
 _PUNCT_TO_SPACE = re.compile(
     r"[،؛؟%!()\[\]{}\"'«»„“”·:;,.|/\\~^*\-–—+_=<>@#&$€£¥]+"
 )
@@ -41,8 +43,15 @@ UNICODE_FRACTIONS = {k: v for k, v in UNICODE_FRACTIONS.items() if v.endswith(("
 
 
 def normalize_display(text: str) -> str:
-    """NFC + strip invisibles + tatweel + diacritics + Arabic digits -> ASCII + ws collapse."""
-    s = unicodedata.normalize("NFC", text)
+    """NFKC + strip invisibles + tatweel + diacritics + Arabic digits -> ASCII + ws collapse.
+
+    NFKC (not just NFC) folds Arabic PRESENTATION FORMS (U+FB50-FDFF, U+FE70-FEFF)
+    to their base letters — some sites (e.g. fatafeat.com) emit those glyph forms,
+    which otherwise match nothing (A29). NFKC also turns vulgar fractions into
+    "1<fracslash>2", so the fraction slash is mapped back to "/".
+    """
+    s = unicodedata.normalize("NFKC", text)
+    s = s.replace("\u2044", "/")  # fraction slash produced by NFKC from vulgar fractions
     s = _INVISIBLES.sub("", s)
     s = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", s)  # control chars (global)
     s = s.replace(_TATWEEL, "")

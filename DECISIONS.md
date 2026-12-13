@@ -82,3 +82,46 @@ Each entry: decision, rationale, trade-offs, and what would change it.
 - **A28 Eval seeds:** 2 regression recipes (EN + AR): parse accuracy 12/12, lexicon
   coverage 100%, kcal median error 1.1%, p90 1.5%. Full golden metrics await the
   user-provided recipe list (D3).
+- **A29 Fatafeat presentation forms (2026-12-13 live test):** fatafeat.com serves Arabic
+  PRESENTATION FORM glyphs (U+FB50-FDFF / U+FE70-FEFF) in some recipes — a whole recipe
+  matched 0%. normalize_display now uses NFKC (folds glyph forms + ligatures; fraction
+  slash U+2044 mapped back to "/"), and fold_key unifies Persian yeh ی (U+06CC) / kaf ک
+  (U+06A9) emitted by NFKC onto Arabic ي/ك. Peh گ/پ intentionally NOT folded (no safe
+  Arabic target; unknown beats wrong).
+- **A30 Head-anchored prefix fallback:** unknown modifiers after the food noun
+  ("بصلة صفراء مفرومة", "بطاطس مقطعة شرائح") killed matches. Parser now drops tokens from
+  the END (longest-first, deterministic) and flags W_PARTIAL_LEXICON (new WarningCode).
+  Head is never abandoned: "مرق لحم بقري" cannot degrade to "beef" — only prefixes of the
+  head are tried.
+- **A31 Fuzz gate stem mismatch:** the candidate re-rank compared raw query tokens vs
+  stemmed description tokens, so plural canonicals ("cloves"→"clove", "cowpeas", "oysters")
+  died with ZERO candidates. Gate now takes max(raw-vs-stemmed, stem-vs-stem) — strictly
+  additive, no legacy candidate can be lost.
+- **A32 Arabic surface tokens never refine FDC queries:** non-Latin name tokens streamed
+  into extra_recipe and diluted token recall ("باكينج بودر" → Baking chocolate beat the
+  true Leavening agents entry). extra_recipe filters to ASCII tokens.
+- **A33 Fetch provenance excluded from the byte-identical contract:** meta
+  extraction_attempts carried from_cache (runtime state) — first vs cached URL analyses
+  differed by one byte-path. Removed from the response; cache provenance stays in logs.
+  Re-verified: 3 consecutive live URL analyses byte-identical.
+- **A34 Foundation sourcing fallback:** the standalone foundation archive (v2 layout) has
+  no food.csv/food_nutrient.csv; passing it as --foundation-v2-dir silently produced a
+  13,225-food index (no foundation). build_index.py now falls back to the full archive's
+  foundation_food rows (498) and streams its nutrients/portions — index reproducibly
+  13,723 foods, hash 588cc4a02e6c3ee0.
+- **A35 Fatafeat test round results (before → after fixes):** live sample of 12 URLs
+  (deterministic seed=42, 6 categories): 11/12 processed (1 how-to article correctly
+  rejected E_NO_INGREDIENTS); ingredients 136: unmatched 83 → 7; high-confidence 11 → 54;
+  null grams 91 → 48; per-serving kcal present 9 → 10 recipes. Lexicon: +28 AR entries,
+  +AR units (كجم, bare ملعقة→tablespoon, Gulf معالق كبار, ثمرة counter, أعواد/عود sprig),
+  +prep (مطحون/مفتت/ناشف), +stopwords (شوية/للتزيين); pins: beef stock 172883, chicken
+  stock 172884; prefer fixes: sugar→white granulated, cinnamon→ground, cloves→ground,
+  tea→hot black, mango/pineapple→raw, oysters→raw, cowpeas→common blackeyes, baking
+  powder→leavening agents. Rice vinegar has NO FDC core entry — left unmappable (generic
+  vinegar via subset fallback, D7 honest-unknown).
+- **A36 Known open gaps from the Fatafeat round:** generic لحم → lamb (tacos context wants
+  beef; lexicon keeps deterministic لحم بقر variant for beef); "Lamb, chop" chosen for
+  boneless generic meat (no NS cut entry); كريمة اللوتس / صوص اللوتس (brand) resolve to
+  generic cream / unknown — branded index remains off (D1); mustard teaspoon gram weight
+  unresolved (W_GRAMS_MISSING, honest null). Confidence thresholds still await the
+  user-provided golden set (D3) for calibration.

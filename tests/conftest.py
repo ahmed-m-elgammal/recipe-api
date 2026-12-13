@@ -57,6 +57,16 @@ TEST_FOODS = [
     (167747, "sr_legacy", "Lemon juice, raw", {"kcal": 22, "protein_g": 0.35, "carbs_g": 6.9, "fat_g": 0.24, "fiber_g": 0.3, "sugar_g": 2.5, "sat_fat_g": 0.03, "sodium_mg": 1, "kj": 92},
      [("undetermined", 15.0, "tablespoon")]),
     (9001, "sr_legacy", "Imitation cheese", {"kcal": 100, "protein_g": 5, "carbs_g": 10, "fat_g": 5, "fiber_g": 0, "sugar_g": 1, "sat_fat_g": 3, "sodium_mg": 300, "kj": 418}, []),
+    # plural-description row: canonical "cloves" stems to "clove" — the candidate
+    # fuzz gate must still pass it (A31 regression seed)
+    (179998, "sr_legacy", "Spices, cloves, ground", {"kcal": 397, "protein_g": 6.02, "carbs_g": 27.03, "fat_g": 20.07, "fiber_g": 33.0, "sugar_g": 2.61, "sat_fat_g": 5.44, "sodium_mg": 243, "kj": 1657},
+     [("undetermined", 2.1, "teaspoon")]),
+    (179997, "sr_legacy", "Leavening agents, baking powder, double-acting, straight phosphate", {"kcal": 53, "protein_g": 0, "carbs_g": 27.7, "fat_g": 0, "fiber_g": 0.2, "sugar_g": 0, "sat_fat_g": 0, "sodium_mg": 10657, "kj": 221},
+     [("undetermined", 4.6, "teaspoon"), ("undetermined", 12.0, "cup")]),
+    # competing distractor: "Baking ..." shares the head noun but is the wrong food;
+    # the leavening/agents prefer keywords must keep the true entry on top
+    (179996, "sr_legacy", "Baking chocolate, unsweetened, squares", {"kcal": 537, "protein_g": 8.13, "carbs_g": 45.84, "fat_g": 37.14, "fiber_g": 14.2, "sugar_g": 20.57, "sat_fat_g": 22.27, "sodium_mg": 24, "kj": 2236},
+     [("undetermined", 28.0, "square")]),
 ]
 
 

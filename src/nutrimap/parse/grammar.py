@@ -58,7 +58,9 @@ PKG_CAN_FIRST_RE = re.compile(r"^(\d+)\s*(can|tin|package|pack|bottle|jar|علب
 MASS_UNIT_G = {"g": 1.0, "gram": 1.0, "grams": 1.0, "kg": 1000.0, "oz": 28.3495, "ounce": 28.3495}
 
 JUICE_ZEST_EN_RE = re.compile(r"^(juice|zest)\s+of\s+(\d+)?\s*([A-Za-z ]+)$", re.IGNORECASE)
-JUICE_ZEST_AR_RE = re.compile(r"^(عصير|بشر|قشر)\s+(.+)$")
+JUICE_ZEST_AR_RE = re.compile(
+    r"^(عصير|بشر|قشر)\s+(?:(نص|نصف|ربع|ثلث|\d+(?:\s*\d+/\d+)?)\s+)?(.+)$"
+)
 JUICE_ZEST_MAP_EN = {  # canonical fruit -> derived canonical
     "lemon": ("lemon juice", "lemon zest"),
     "lime": ("lime juice", "lime zest"),
@@ -363,6 +365,17 @@ class IngredientParser:
                     canon, matched, fuzzy, surface = self._canonicalize(_seg)
                     if canon:
                         break
+        if not canon:
+            # head-anchored prefix fallback (A30): unknown modifier after the food
+            # noun ("بصلة صفراء مفرومة", "tortilla strips fried") must not kill the
+            # match. Deterministic: drop tokens from the END, longest-first.
+            toks = [t for t in pi.name_original_tokens if t]
+            for size in range(len(toks) - 1, 0, -1):
+                cand = " ".join(toks[:size])
+                canon, matched, fuzzy, surface = self._canonicalize(cand)
+                if canon:
+                    pi.parse_warnings.append("W_PARTIAL_LEXICON")
+                    break
         self._last_matched_surface = surface
         if canon:
             pi.name_canonical = canon
@@ -416,13 +429,20 @@ class IngredientParser:
                 return JUICE_ZEST_MAP_EN[fruit_canon][idx], fruit_canon, kind
         m = JUICE_ZEST_AR_RE.match(text.strip())
         if m:
-            kind, rest = m.group(1), m.group(2).strip()
+            kind, cnt_ar, rest = m.group(1), m.group(2), m.group(3).strip()
             probe = self.lx.lookup_food(rest)
             if probe is None:
                 # strip feminine/dual suffix of the fruit: ليمونة -> ليمون
                 probe = self.lx.lookup_food(rest[:-1]) if len(rest) > 2 else None
             if probe is not None:
                 canon = probe.canonical_en
+                if cnt_ar is not None:
+                    # "عصير نص ليمونة" / "عصير 2 ليمونة" — fruit count (juice-of chain)
+                    q = self._number_words().get(fold_key(cnt_ar))
+                    if q is None:
+                        q = parse_number_token(cnt_ar)
+                    if q is not None:
+                        pi.quantity = ParsedQuantity(min=q, max=q, raw=cnt_ar)
                 if kind == "عصير" and f"{canon} juice" in self.lx.food_by_canonical:
                     return f"{canon} juice", canon, "juice"
                 if kind in ("بشر", "قشر") and f"{canon} zest" in self.lx.food_by_canonical:

@@ -50,6 +50,12 @@ entries:
   - {name: مصفى, prep: drained, state_hint: drained}
   - {name: مصفاة, prep: drained, state_hint: drained}
   - {name: مقطع شرائح, prep: sliced}
+  - {name: مطحون, prep: ground}
+  - {name: مطحونة, prep: ground}
+  - {name: مفتت, prep: crumbled}
+  - {name: مفتتة, prep: crumbled}
+  - {name: ناشف, prep: dried, state_hint: dried}
+  - {name: ناشفة, prep: dried, state_hint: dried}
   - {name: ذائب, prep: melted}
   - {name: محمص, prep: toasted, state_hint: cooked}
   - {name: منقوع, prep: soaked}

@@ -9,4 +9,10 @@ entries:
   - canonical_en: pomegranate molasses
     fdc_id: 168820
     reason: "No dedicated FDC core entry; SR 'Molasses' + density table approximation, reviewed"
+  - canonical_en: beef stock
+    fdc_id: 172883
+    reason: "FDC inverted name 'Soup, stock, beef, home-prepared' loses to 'Beef, roast' in subject scoring; pinned 2026-12-13, release 2026-10-29"
+  - canonical_en: chicken stock
+    fdc_id: 172884
+    reason: "FDC inverted name 'Soup, stock, chicken, home-prepared' loses to 'Chicken, back' in subject scoring; pinned 2026-12-13, release 2026-10-29"
 

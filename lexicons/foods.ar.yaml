@@ -22,7 +22,7 @@ entries:
   - {name: موز, canonical_en: banana, class: fruit}
   - {name: رمان, variants: [رمانه, رمّان], canonical_en: pomegranate, class: fruit}
   - {name: عيش غراب, variants: [مشروم, فطر, مشروم بني], canonical_en: mushroom, class: vegetable}
-  - {name: فلفل أخضر, variants: [فلفل رومي, فلفل ملون, فلفل حلو, فلفله], canonical_en: bell pepper, class: vegetable}
+  - {name: فلفل أخضر, variants: [فلفل رومي, فلفل ملون, فلفل حلو, فلفله, فلفل أحمر, فلفل احمر, فلفل أصفر, فلفل اصفر], canonical_en: bell pepper, class: vegetable}
   - {name: ملفوف, variants: [كرنب, ملفوف أخضر], canonical_en: cabbage, class: vegetable}
   - {name: قرنبيط, variants: [قنبيط, زهره, زهرة], canonical_en: cauliflower, class: vegetable}
   - {name: كرفس, canonical_en: celery, class: vegetable}
@@ -54,7 +54,7 @@ entries:
   - {name: لحم, variants: [لحم غنم, لحم بقر, لحمه], canonical_en: lamb, class: meat}
   - {name: لحم مفروم, variants: [مفروم, لحم ناعم الفرم], canonical_en: ground beef, class: meat}
   - {name: كفتة, variants: [كفتة, كبه مفرومة, كباب], canonical_en: ground beef, class: meat}
-  - {name: سمك, canonical_en: fish, class: seafood}
+  - {name: سمك, variants: [سمكات, سمكه, فيليه سمك], canonical_en: fish, class: seafood}
   - {name: روبيان, variants: [جمبري, قمرون], canonical_en: shrimp, class: seafood}
   - {name: فول, variants: [فول مدمس, فول صويا], canonical_en: fava bean, class: legume}
   - {name: لوز, canonical_en: almond, class: nut}
@@ -67,11 +67,11 @@ entries:
   - {name: ملح, variants: [ملح خشن, ملح ناعم], canonical_en: salt, class: spice}
   - {name: فلفل اسود, variants: [فلفل أسود, فلفل ابيض, بهار اسود], canonical_en: black pepper, class: spice}
   - {name: كمون, canonical_en: cumin, class: spice}
-  - {name: قرفة, canonical_en: cinnamon, class: spice}
+  - {name: قرفة, canonical_en: cinnamon, prefer: [ground], class: spice}
   - {name: بابريكا, variants: [فلفل أحمر حلو], canonical_en: paprika, class: spice}
   - {name: كركم, canonical_en: turmeric, class: spice}
   - {name: بهار سبع, variants: [سبع بهارات, بهار عربي], canonical_en: seven spice, class: spice}
-  - {name: سكر, variants: [سكر ابيض, سكر ناعم, سكر حبيبات], canonical_en: sugar, class: sweetener}
+  - {name: سكر, variants: [سكر ابيض, سكر ناعم, سكر حبيبات], canonical_en: sugar, prefer: [white, granulated], class: sweetener}
   - {name: سكر بني, canonical_en: brown sugar, class: sweetener}
   - {name: عسل, variants: [عسل نحل], canonical_en: honey, class: sweetener}
   - {name: دبس رمان, variants: [دبس الرمان], canonical_en: pomegranate molasses, class: other}
@@ -80,10 +80,12 @@ entries:
   - {name: عصير ليمون, variants: [عصير الليمون], canonical_en: lemon juice, class: fruit}
   - {name: ماء, variants: [مياه], canonical_en: water, class: other}
   - {name: ثلج, canonical_en: ice, class: other}
-  - {name: بيكنج باودر, variants: [باكينج باودر, خميرة كيميائية], canonical_en: baking powder, class: leavening}
+  - {name: بيكنج باودر, variants: [باكينج باودر, خميرة كيميائية], canonical_en: baking powder, prefer: [leavening], class: leavening}
   - {name: بيكربونات الصوديوم, variants: [صودا خبز, بيكربونات], canonical_en: baking soda, class: leavening}
   - {name: خميرة, variants: [خميرة فورية, خميرة جافة], canonical_en: yeast, class: leavening}
-  - {name: مرق, variants: [شربة مرق, مرق دجاج, مرق لحم], canonical_en: stock, class: other}
+  - {name: مرق, variants: [شربة مرق], canonical_en: stock, class: other}
+  - {name: مرق دجاج, variants: [شوربة دجاج], canonical_en: chicken stock, class: other}
+  - {name: مرق لحم, variants: [مرق لحم بقري, شوربة لحم], canonical_en: beef stock, class: other}
   - {name: معجون طماطم, variants: [دبس طماطم, معجون طماطمه], canonical_en: tomato paste, default_state: canned, class: vegetable}
   - {name: صلصة طماطم, variants: [صلصة معكرونة], canonical_en: tomato sauce, class: vegetable}
   - {name: تمر, variants: [تمر مجدول, تمره], canonical_en: date, class: fruit}
@@ -100,3 +102,30 @@ entries:
   - {name: طماطم مفرومة معلبة, canonical_en: crushed tomatoes, default_state: canned, class: vegetable}
   - {name: جميد, variants: [جميد ناشف], canonical_en: jameed, class: dairy}
   - {name: كشك, variants: [قوروت], canonical_en: kashk, class: dairy}
+  # --- fatafeat real-site test batch (2026-12-13); canonicals verified against FDC
+  - {name: أفوكادو, variants: [الافوكادو], canonical_en: avocado, count_default_g: 150, class: fruit}
+  - {name: كيل, variants: [كرنب مجعد, الكرنب المجعد], canonical_en: kale, class: vegetable}
+  - {name: مانجو, variants: [ثمرة مانجو, المانجو, مانجو كبير], canonical_en: mango, prefer: [raw], count_default_g: 165, class: fruit}
+  - {name: أناناس, variants: [ثمرة أناناس, الاناناس], canonical_en: pineapple, prefer: [raw], class: fruit}
+  - {name: توت, variants: [توت مشكل, توت بري, التوت], canonical_en: berries, class: fruit}
+  - {name: آيس كريم, variants: [ايس كريم, الايس كريم], canonical_en: ice cream, class: dairy}
+  - {name: بسكويت, variants: [البسكويت, بسكويت اللوتس], canonical_en: cookies, class: grain}
+  - {name: حليب مكثف, variants: [حليب مكثف محلى, الحليب المكثف], canonical_en: sweetened condensed milk, class: dairy}
+  - {name: حليب مبخر, variants: [الحليب المبخر], canonical_en: evaporated milk, class: dairy}
+  - {name: فانيليا, variants: [فانيلا, فانيليا سائلة, خلاصة فانيليا], canonical_en: vanilla extract, class: other}
+  - {name: شاي, variants: [شاي أسود, الشاي, كيس شاي], canonical_en: tea, prefer: [hot, black], class: other}
+  - {name: تورتيلا, variants: [خبز تورتيلا, رقائق تورتيلا, تورتيلا من الذرة, تورتيلا ذرة], canonical_en: tortilla, class: grain}
+  - {name: خردل, variants: [خردل ديجون, ديجون, الخردل], canonical_en: mustard, class: other}
+  - {name: زيت سمسم, canonical_en: sesame oil, class: oil}
+  - {name: كاري, variants: [كاري باودر, الكاري, بودرة كاري], canonical_en: curry powder, class: spice}
+  - {name: محار, variants: [حبات محار, المحار], canonical_en: oysters, prefer: [raw], class: seafood}
+  - {name: دينيس, variants: [سمك دينيس, دنيس, زبيدي], canonical_en: fish, class: seafood}
+  - {name: لوبيا, variants: [لوبيا بيضاء, لوبيا بعين سودا, اللوبيا], canonical_en: cowpeas, prefer: [common, blackeyes], class: legume}
+  - {name: خل بلسميك, variants: [بلسميك], canonical_en: balsamic vinegar, class: other}
+  - {name: فول أخضر, variants: [فاصوليا خضراء, لوبيا خضراء], canonical_en: green beans, class: vegetable}
+  - {name: ورقة غار, variants: [ورق غار, ورقه غار, غار], canonical_en: bay leaf, class: spice}
+  - {name: هيل, variants: [حبهان, حبة هيل, الهيل, هال], canonical_en: cardamom, class: spice}
+  - {name: قرنفل, variants: [القرنفل, حبة قرنفل], canonical_en: cloves, prefer: [ground], class: spice}
+  - {name: كزبرة حب, variants: [كزبرة ناشفة, كزبرة مطحونة, حب كزبرة], canonical_en: coriander, class: spice}
+  - {name: فلفل حار, variants: [فلفل حراق, فلفل حار مجفف, فلفل هالبينو, هالبينو, فلفل احمر حار], canonical_en: peppers hot chile, class: vegetable}
+  - {name: بصل أصفر, variants: [بصلة صفراء], canonical_en: onion, class: vegetable}

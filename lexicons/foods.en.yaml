@@ -87,7 +87,7 @@ entries:
   - {name: salt, variants: [sea salt, kosher salt, table salt], canonical_en: salt, class: spice}
   - {name: black pepper, variants: [pepper, ground pepper, white pepper], canonical_en: black pepper, class: spice}
   - {name: cumin, canonical_en: cumin, class: spice}
-  - {name: cinnamon, canonical_en: cinnamon, class: spice}
+  - {name: cinnamon, canonical_en: cinnamon, prefer: [ground], class: spice}
   - {name: paprika, canonical_en: paprika, class: spice}
   - {name: turmeric, canonical_en: turmeric, class: spice}
   - {name: seven spice, variants: [7 spice, seven spices, baharat], canonical_en: seven spice, class: spice}
@@ -105,7 +105,7 @@ entries:
   - {name: lemon zest, variants: [zest of lemon], canonical_en: lemon zest, class: fruit}
   - {name: water, canonical_en: water, class: other}
   - {name: ice, canonical_en: ice, class: other}
-  - {name: baking powder, canonical_en: baking powder, class: leavening}
+  - {name: baking powder, canonical_en: baking powder, prefer: [leavening, agents], class: leavening}
   - {name: baking soda, canonical_en: baking soda, class: leavening}
   - {name: yeast, variants: [active dry yeast, instant yeast], canonical_en: yeast, class: leavening}
   - {name: stock, variants: [broth, chicken stock, chicken broth, vegetable stock, beef stock], canonical_en: stock, class: other}

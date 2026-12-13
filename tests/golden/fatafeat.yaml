@@ -1,0 +1,122 @@
+# Fatafeat real-site regression corpus (2026-12-13 test round against fatafeat.com).
+# Lines copied verbatim from live recipes (incl. presentation-form glyph variants);
+# canonicals + fdc_ids verified against index release 2026-10-29 on 2026-12-13.
+# Locks in A29-A33 + the lexicon batch added from the real-site gap list.
+- name: fatafeat-tacos-beef-stock-pin
+  input:
+    text: |
+      تاكو اللحم (يكفي 4 أشخاص)
+      1 2/5 كجم من اللحم بدون عظم
+      5 حبات فلفل حار مجفف
+      2 ملعقة كبيرة من الفلفل الحار المعلب
+      6 أكواب مرق لحم بقري
+      1 عود قرفة
+      2 ورقة غار
+      6 تورتيلا من الذرة
+  expected:
+    ingredients:
+      - {contains: "مرق لحم بقري", canonical: beef stock, fdc_id: 172883}
+      - {contains: "فلفل حار مجفف", canonical: peppers hot chile, fdc_id: 168570}
+      - {contains: "الفلفل الحار المعلب", canonical: peppers hot chile, fdc_id: 168570}
+      - {contains: "عود قرفة", canonical: cinnamon, fdc_id: 171320}
+      - {contains: "ورقة غار", canonical: bay leaf, fdc_id: 170917}
+      - {contains: "تورتيلا", canonical: tortilla, fdc_id: 2707823}
+
+- name: fatafeat-karak-ice-cream
+  input:
+    text: |
+      آيس كريم كرك (4 أشخاص)
+      1/2 كوب حليب مبخر
+      2 ظرف شاي أسود
+      2 قرنفل
+      2 حبة هيل مفتوحة
+      1/4 عود قرفة
+      1/2 كوب حليب مكثف محلى
+      1/2 معلقة صغيرة فانيليا
+  expected:
+    ingredients:
+      - {contains: "حليب مبخر", canonical: evaporated milk, fdc_id: 2705399}
+      - {contains: "شاي أسود", canonical: tea, fdc_id: 2710488}
+      - {contains: "قرنفل", canonical: cloves, fdc_id: 171321}
+      - {contains: "هيل", canonical: cardamom, fdc_id: 170919}
+      - {contains: "حليب مكثف", canonical: sweetened condensed milk, fdc_id: 2758990}
+      - {contains: "فانيليا", canonical: vanilla extract, fdc_id: 173471}
+
+- name: fatafeat-sorbet-arabic-juice
+  input:
+    text: |
+      سوربيه المانجو والأناناس (يكفي 4 أشخاص)
+      1 ثمرة مانجو كبيرة (مقشرة ومقطعة مكعبات)
+      1 ثمرة أناناس كاملة
+      عصير نص ليمونة
+      3 معالق كبار عسل أبيض
+      رشة فانيليا (اختياري)
+  expected:
+    ingredients:
+      - {contains: "مانجو", canonical: mango, fdc_id: 2709242}
+      - {contains: "أناناس", canonical: pineapple, fdc_id: 2346398}
+      - {contains: "عصير نص ليمونة", canonical: lemon juice, fdc_id: 167747}
+      - {contains: "عسل", canonical: honey, fdc_id: 2710281}
+      - {contains: "فانيليا", canonical: vanilla extract, fdc_id: 173471}
+
+- name: fatafeat-cowpea-salad-presentation-forms
+  input:
+    text: |
+      سلطه اللوبيا بالحمص (4 أشخاص)
+      100 جرام لوبیا بعین سودا مسلوقة
+      400 جرام حمص
+      2 حبة خیار مقطع مكعبات
+      1 حبة بصلة حمراء مقطعة مكعبات صغیرة
+      1/4 كوب شبت مفروم
+  expected:
+    ingredients:
+      - {contains: "لوبیا", canonical: cowpeas, fdc_id: 173759}
+      - {contains: "حمص", canonical: chickpea, fdc_id: 174288}
+      - {contains: "خیار", canonical: cucumber, fdc_id: 2709784}
+      - {contains: "بصلة حمراء", canonical: onion, fdc_id: 2709795}
+      - {contains: "شبت", canonical: dill weed, fdc_id: 172233}
+
+- name: fatafeat-kale-salad
+  input:
+    text: |
+      سلطة السمسم بالكرنب المجعد (يكفي 2 أشخاص)
+      1 حبة خس أمريكي
+      1 حبة كيل
+      1 حبة أفوكادو مكعبات
+      1/2 كوب فول أخضر
+      1 خبز تورتيلا أصابع مقلية
+  expected:
+    ingredients:
+      - {contains: "خس", canonical: lettuce, fdc_id: 2709789}
+      - {contains: "كيل", canonical: kale, fdc_id: 323505}
+      - {contains: "أفوكادو", canonical: avocado, fdc_id: 2709223}
+      - {contains: "فول أخضر", canonical: green beans, fdc_id: 2709769}
+      - {contains: "تورتيلا", canonical: tortilla, fdc_id: 2707823}
+
+- name: fatafeat-oysters-potato-mash
+  input:
+    text: |
+      المحار مع بيوريه البطاطا (يكفي 6 أشخاص)
+      10 حبات محار
+      4 أكواب بطاطا مكعبات مسلوقة
+      1 كوب كريمة
+  expected:
+    ingredients:
+      - {contains: "محار", canonical: oysters, fdc_id: 2706351}
+      - {contains: "بطاطا", canonical: potato, fdc_id: 2709524}
+      - {contains: "كريمة", canonical: cream, fdc_id: 173418}
+
+- name: fatafeat-qatayef-ice-cream-toppings
+  input:
+    text: |
+      قطايف مع الآيس كريم (يكفي 6 أشخاص)
+      1/2 ملعقة خميرة فورية
+      1 كوب توت مشكل
+      2 كوب آيس كريم
+      1/2 كوب بسكويت اللوتس
+  expected:
+    ingredients:
+      - {contains: "خميرة فورية", canonical: yeast, fdc_id: 2710005}
+      - {contains: "توت مشكل", canonical: berries, fdc_id: 2709272}
+      - {contains: "آيس كريم", canonical: ice cream, fdc_id: 167575}
+      - {contains: "بسكويت", canonical: cookies, fdc_id: 172724}

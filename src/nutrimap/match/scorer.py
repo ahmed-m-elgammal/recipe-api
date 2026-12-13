@@ -200,12 +200,19 @@ class Matcher:
         rows = unique
         rows.sort(key=lambda r: r.fdc_id)  # deterministic input order for fuzz
         # fuzz re-rank drops only junk; TIED candidates must all survive to the
-        # feature scorer (token_set ties are ubiquitous for single-token queries)
+        # feature scorer (token_set ties are ubiquitous for single-token queries).
+        # Compare like-for-like stems as well as the legacy raw-vs-stemmed form:
+        # plural canonicals ("cloves" -> stem "clove") died at this gate with zero
+        # candidates (A31).
         q_norm = " ".join(tokens)
+        q_stem = " ".join(stem(t) for t in tokens)
         ranked: list[tuple[float, int, FoodRow]] = []
         for r in rows:
             d_tokens = [stem(t) for t in tokenize(r.description_norm)]
-            s = fuzz.token_set_ratio(q_norm, " ".join(d_tokens))
+            s = max(
+                fuzz.token_set_ratio(q_norm, " ".join(d_tokens)),
+                fuzz.token_set_ratio(q_stem, " ".join(d_tokens)),
+            )
             ranked.append((s, r.fdc_id, r))
         ranked.sort(key=lambda t: (-t[0], t[1]))
         return [r for s, _, r in ranked if s >= 60]
@@ -216,10 +223,13 @@ class Matcher:
         fdef = self.lx.food_by_canonical.get(pi.name_canonical or "")
         synonym = 0.0
         prefer = [stem(t) for t in (fdef.prefer if fdef else [])]
-        # recipe name tokens refine the match ("chicken breast" vs "Chicken, back")
+        # recipe name tokens refine the match ("chicken breast" vs "Chicken, back").
+        # Non-Latin (Arabic) surface tokens can never appear in FDC English
+        # descriptions — including them only dilutes token recall, so they are
+        # filtered out deterministically (A32).
         extra_recipe = [
             stem(t) for t in pi.name_original_tokens
-            if stem(t) not in canonical_tokens
+            if t.isascii() and stem(t) not in canonical_tokens
         ]
         q_set_extra = set(extra_recipe)
         q_tokens = canonical_tokens + prefer + extra_recipe

@@ -208,7 +208,10 @@ class Pipeline:
             try:
                 page = await self.fetcher.fetch(req.url)
                 html, source = page.text, page.final_url
-                attempts.append({"method": "fetch", "ok": True, "from_cache": page.from_cache})
+                # NOTE: from_cache is runtime state, NOT a function of (input, data
+                # version) — including it broke the byte-identical contract (A33).
+                # Cache provenance stays in the runtime DB / operator logs only.
+                attempts.append({"method": "fetch", "ok": True})
             except FetchError as e:
                 attempts.append({"method": "fetch", "ok": False, "code": e.code})
                 raise ValueError(e.code) from e
